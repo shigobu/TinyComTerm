@@ -39,6 +39,9 @@ internal class Program
         SetConsoleOutputCP(65001);
         SetConsoleCP(65001);
 
+        Console.WriteLine("TinyComTerm");
+        Console.WriteLine("Press Ctrl+] to exit.");
+
         SerialPort serialPort = new SerialPort("COM1", 57600, Parity.None, 8, StopBits.One);
         serialPort.Open();
 
@@ -47,32 +50,39 @@ internal class Program
             while (true)
             {
                 ConsoleKeyInfo consoleKeyInfo = Console.ReadKey(true);
+                if (consoleKeyInfo.KeyChar == '\u001d') // Ctrl+]
+                {
+                    serialPort.Close();
+                    return;
+                }
                 serialPort.Write("" + consoleKeyInfo.KeyChar);
             }
         });
 
-        while (true)
+        try
         {
-            try
+            var stdout = Console.OpenStandardOutput();
+            var buf = new byte[4096];
+            var serialStream = serialPort.BaseStream;
+            while (serialPort.IsOpen)
             {
-                var stdout = Console.OpenStandardOutput();
-                var buf = new byte[4096];
-                var serialStream = serialPort.BaseStream;
-                while (true)
-                {
-                    int n = serialStream.Read(buf, 0, buf.Length);
-                    if (n > 0) 
-                    { 
-                        stdout.Write(buf, 0, n);
-                        stdout.Flush(); 
-                    }
+                int n = serialStream.Read(buf, 0, buf.Length);
+                if (n > 0) 
+                { 
+                    stdout.Write(buf, 0, n);
+                    stdout.Flush(); 
                 }
             }
-            catch (Exception ex)
-            {
-                Console.WriteLine();
-                Console.WriteLine(ex.Message);
-            }
+        }
+        catch (OperationCanceledException)
+        {
+            Console.WriteLine();
+            Console.WriteLine("Disconnected.");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine();
+            Console.WriteLine(ex.Message);
         }
     }
 }
