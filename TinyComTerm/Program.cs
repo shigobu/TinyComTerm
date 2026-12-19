@@ -40,7 +40,7 @@ internal class Program
         SetConsoleCP(65001);
 
         Console.WriteLine("TinyComTerm");
-        Console.WriteLine("Press Ctrl+] to exit.");
+        Console.WriteLine("Press Ctrl + ] to exit.");
 
         SerialPort serialPort = new SerialPort("COM1", 57600, Parity.None, 8, StopBits.One);
         serialPort.Open();
