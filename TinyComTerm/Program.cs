@@ -40,37 +40,38 @@ internal class Program
         SetConsoleCP(65001);
 
         SerialPort serialPort = new SerialPort("COM1", 57600, Parity.None, 8, StopBits.One);
-        serialPort.Encoding = Encoding.UTF8;
         serialPort.Open();
 
         Task.Run(() =>
         {
             while (true)
             {
-                if (Console.KeyAvailable)
-                {
-                    ConsoleKeyInfo consoleKeyInfo = Console.ReadKey(true);
-                    serialPort.Write("" + consoleKeyInfo.KeyChar);
-                }
+                ConsoleKeyInfo consoleKeyInfo = Console.ReadKey(true);
+                serialPort.Write("" + consoleKeyInfo.KeyChar);
             }
         });
 
-        char[] chars = new char[5];
-        int a = 0;
         while (true)
         {
             try
             {
-                int receiveChar = serialPort.ReadChar();
-                if (receiveChar != -1)
+                var stdout = Console.OpenStandardOutput();
+                var buf = new byte[4096];
+                var serialStream = serialPort.BaseStream;
+                while (true)
                 {
-                    char c = (char)receiveChar;
-                    Console.Write(c);
+                    int n = serialStream.Read(buf, 0, buf.Length);
+                    if (n > 0) 
+                    { 
+                        stdout.Write(buf, 0, n);
+                        stdout.Flush(); 
+                    }
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // 例外握りつぶし
+                Console.WriteLine();
+                Console.WriteLine(ex.Message);
             }
         }
     }
