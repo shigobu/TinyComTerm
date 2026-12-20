@@ -85,7 +85,7 @@ Raspberry Piのシリアルコンソールの標準ボーレートは115200な�
 ## ビルド
 
 ```
-git clone https://github.com/<your-account>/TinyComTerm.git
+git clone https://github.com/shigobu/TinyComTerm.git
 cd TinyComTerm
 dotnet build -c Release
 ```

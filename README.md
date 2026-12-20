@@ -85,7 +85,7 @@ The default baud rate for the Raspberry Pi serial console is 115200, so you usua
 ## Build
 
 ```
-git clone https://github.com/<your-account>/TinyComTerm.git
+git clone https://github.com/shigobu/TinyComTerm.git
 cd TinyComTerm
 dotnet build -c Release
 ```
