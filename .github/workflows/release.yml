@@ -10,7 +10,7 @@ permissions:
 
 env:
   # Path to the project file (change this to match your repository)
-  PROJECT: TinyComTerm.csproj
+  PROJECT: TinyComTerm\TinyComTerm.csproj
 
 jobs:
   release:
@@ -34,7 +34,7 @@ jobs:
       - name: Publish (SelfContained.pubxml)
         shell: pwsh
         run: |
-          dotnet publish `
+          dotnet publish "${{ env.PROJECT }}" `
             -p:PublishProfile=SelfContained `
             "-p:Version=${{ steps.version.outputs.version }}" `
             -o publish
