@@ -17,8 +17,20 @@ TinyComTermは、小さなコマンドラインのシリアルターミナルで
 ## 動作環境
 
 - Windows 10以降
-- .NET 10以降
+- .NET 10以降（自己完結(self-contained)版では不要です）
 - Raspberry Piとのシリアル接続（USBシリアル変換アダプターなど）
+
+## ダウンロード
+
+最新版は、[Releasesページ](https://github.com/shigobu/TinyComTerm/releases/latest)からダウンロードできます。
+
+1. `TinyComTerm-<バージョン>-win-x64-selfcontained.zip` をダウンロードします。
+2. zipファイルを展開します。
+3. ターミナルから `TinyComTerm.exe` を実行します。
+
+```
+TinyComTerm --list
+```
 
 ## 使い方
 
@@ -83,6 +95,14 @@ TinyComTerm COM3 -b 9600
 Raspberry Piのシリアルコンソールの標準ボーレートは115200なので、通常は `-b` オプションは不要です。
 
 ## ビルド
+
+### 開発環境
+
+- Windows 11
+- [.NET 10 SDK](https://dotnet.microsoft.com/download)
+- Visual Studio 2026
+
+### 手順
 
 ```
 git clone https://github.com/shigobu/TinyComTerm.git

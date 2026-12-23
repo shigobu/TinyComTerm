@@ -17,8 +17,20 @@ TinyComTerm is a small command-line serial terminal. Run it in Windows Terminal,
 ## Requirements
 
 - Windows 10 or later
-- .NET 10 or later
+- .NET 10 or later (not required for the self-contained version)
 - A serial connection to your Raspberry Pi (for example, a USB-serial adapter)
+
+## Download
+
+Download the latest version from the [Releases page](https://github.com/shigobu/TinyComTerm/releases/latest).
+
+1. Download `TinyComTerm-<version>-win-x64-selfcontained.zip`.
+2. Extract the zip file.
+3. Run `TinyComTerm.exe` from your terminal.
+
+```
+TinyComTerm --list
+```
 
 ## Usage
 
@@ -83,6 +95,14 @@ Connect a 3.3 V USB-serial adapter to the GPIO header. TX and RX must be crossed
 The default baud rate for the Raspberry Pi serial console is 115200, so you usually do not need the `-b` option.
 
 ## Build
+
+### Development environment
+
+- Windows 11
+- [.NET 10 SDK](https://dotnet.microsoft.com/download)
+- Visual Studio 2026
+
+### Steps
 
 ```
 git clone https://github.com/shigobu/TinyComTerm.git
