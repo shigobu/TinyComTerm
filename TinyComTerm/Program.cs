@@ -1,6 +1,5 @@
 ﻿using System.CommandLine;
 using System.IO.Ports;
-using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 
