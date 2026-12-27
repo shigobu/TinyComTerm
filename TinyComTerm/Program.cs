@@ -1,5 +1,6 @@
 ﻿using System.CommandLine;
 using System.IO.Ports;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 
@@ -18,7 +19,13 @@ internal class Program
     private extern static bool SetConsoleOutputCP(uint wCodePageID);
 
     [DllImport("Kernel32.dll")]
+    private extern static uint GetConsoleOutputCP();
+
+    [DllImport("Kernel32.dll")]
     private extern static bool SetConsoleCP(uint wCodePageID);
+
+    [DllImport("Kernel32.dll")]
+    private extern static uint GetConsoleCP();
 
     private const uint STD_INPUT_HANDLE = unchecked((uint)-10);
     private const uint STD_OUTPUT_HANDLE = unchecked((uint)-11);
@@ -97,6 +104,9 @@ internal class Program
         GetConsoleMode(stdOut, out uint outMode);
         SetConsoleMode(stdOut, outMode | ENABLE_VIRTUAL_TERMINAL_PROCESSING);
 
+        uint outCP = GetConsoleOutputCP();
+        uint CP = GetConsoleCP();
+
         SetConsoleOutputCP((uint)Encoding.UTF8.CodePage);
         SetConsoleCP((uint)Encoding.UTF8.CodePage);
 
@@ -174,6 +184,9 @@ internal class Program
         {
             SetConsoleMode(stdIn, inMode);
             SetConsoleMode(stdOut, outMode);
+
+            SetConsoleOutputCP(outCP);
+            SetConsoleCP(CP);
         }
     }
 }
